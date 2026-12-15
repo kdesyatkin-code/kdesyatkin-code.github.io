@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Константин Десяткин — Организационный менеджмент в эпоху искусственного интеллекта</title>
 <meta name="description" content="Практик-исследователь организационного менеджмента. Проектирую, создаю и исследую цифровые компании, в которых работают профессиональные ИИ-сотрудники.">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Константин Десяткин">
+<meta property="og:title" content="Константин Десяткин — Организационный менеджмент в эпоху искусственного интеллекта">
+<meta property="og:description" content="Управленческий консалтинг, организационное развитие, корпоративное обучение, проектирование и исследование цифровых компаний.">
+<meta property="og:url" content="https://kdesyatkin-code.github.io/">
+<meta property="og:image" content="https://kdesyatkin-code.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Константин Десяткин — Организационный менеджмент в эпоху искусственного интеллекта">
+<meta name="twitter:description" content="Управленческий консалтинг, организационное развитие, корпоративное обучение, проектирование и исследование цифровых компаний.">
+<meta name="twitter:image" content="https://kdesyatkin-code.github.io/og-image.png">
 <style>
 :root{--ink:#1c2733;--accent:#0f4c81;--muted:#5b6b7b;--bg:#fbfbfa;--card:#ffffff;--line:#e4e7eb;}
 *{box-sizing:border-box}
@@ -15,9 +27,12 @@ header.hero{padding:72px 0 40px;border-bottom:1px solid var(--line);}
 h1{font-size:40px;line-height:1.15;margin:0 0 12px;font-weight:600;}
 .lede{font-size:21px;color:var(--muted);max-width:640px;margin:0;}
 nav{position:sticky;top:0;background:rgba(251,251,250,.95);border-bottom:1px solid var(--line);font-family:Verdana,Arial,sans-serif;font-size:13px;z-index:5;}
-nav .wrap{display:flex;gap:22px;padding:11px 24px;flex-wrap:wrap;}
+nav .wrap{display:flex;gap:22px;padding:11px 24px;flex-wrap:wrap;align-items:center;}
 nav a{color:var(--ink);text-decoration:none;}
 nav a:hover{color:var(--accent);}
+.langswitch{margin-left:auto;display:flex;gap:6px;}
+.langswitch button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:2px 12px;cursor:pointer;}
+.langswitch button.active{background:var(--accent);border-color:var(--accent);color:#fff;}
 section{padding:52px 0;border-bottom:1px solid var(--line);}
 h2{font-size:27px;margin:0 0 22px;color:var(--accent);font-weight:600;}
 h3{font-size:18px;margin:26px 0 6px;}
@@ -28,11 +43,34 @@ p{margin:0 0 14px;}
 .card .num{font-family:Verdana,sans-serif;font-size:12px;color:var(--accent);letter-spacing:.1em;}
 ul{padding-left:22px;margin:0 0 14px;}
 li{margin-bottom:8px;}
-.lang-en{color:var(--muted);font-size:15px;}
 a{color:var(--accent);}
 .pill{display:inline-block;font-family:Verdana,sans-serif;font-size:12px;background:#eef4fa;color:var(--accent);border:1px solid #d6e4f0;border-radius:999px;padding:3px 12px;margin:0 6px 6px 0;}
 footer{padding:36px 0 60px;color:var(--muted);font-size:14px;}
 .small{font-size:14px;color:var(--muted);}
+.canon p{max-width:720px;}
+/* --- электронная визитка: панель ресурсов, шеринг, QR --- */
+.biz-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px;}
+.share-btn{display:inline-flex;align-items:center;gap:9px;font-family:Verdana,Arial,sans-serif;font-size:14px;color:#fff;background:var(--accent);border:none;border-radius:8px;padding:10px 18px;cursor:pointer;text-decoration:none;}
+.share-btn:hover{opacity:.92;}
+.share-btn svg{fill:currentColor;flex:none;}
+.share-note{font-size:14px;color:var(--muted);}
+.res-panel{margin-top:26px;}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px;}
+.res-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);min-width:0;}
+.res-item:hover{border-color:var(--accent);}
+.res-item svg{width:26px;height:26px;flex:none;}
+.res-item .res-label{font-family:Verdana,Arial,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.res-item .res-name{font-size:15px;line-height:1.35;color:var(--accent);word-break:break-word;}
+.qr-block{display:flex;align-items:center;gap:18px;margin-top:20px;}
+.qr-block img{width:150px;height:150px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px;}
+@media (max-width:420px){
+  header.hero{padding:44px 0 30px;}
+  h1{font-size:30px;}
+  .lede{font-size:18px;}
+  .wrap{padding:0 18px;}
+  .res-grid{grid-template-columns:1fr;}
+  .qr-block{flex-direction:column;align-items:flex-start;gap:10px;}
+}
 </style>
 </head>
 <body>
@@ -40,66 +78,151 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px;}
 <header class="hero">
   <div class="wrap">
     <div class="kicker">Константин Десяткин · исследовательский отдел · Research Department</div>
-    <h1>Организационный менеджмент<br>в эпоху искусственного интеллекта</h1>
-    <p class="lede">Проектирую, создаю и исследую цифровые компании, в которых работают профессиональные ИИ-сотрудники. Организационный менеджмент — основа практики; ИИ — направление её развития.</p>
+    <div class="i18n lang-ru"><h1>Константин Десяткин</h1>
+    <p class="lede" style="color:var(--ink);max-width:720px">Организационный менеджмент в эпоху искусственного интеллекта.</p>
+    <p class="lede" style="margin-top:8px">Управленческий консалтинг, организационное развитие, корпоративное обучение, проектирование и исследование цифровых компаний.</p>
+    <p class="small" style="margin-top:12px">Проектирую, создаю и исследую цифровые компании, в которых работают профессиональные ИИ-сотрудники. Организационный менеджмент — основа практики; ИИ — направление её развития.</p></div>
+    <div class="i18n lang-en" hidden><h1>Konstantin Desyatkin</h1>
+    <p class="lede" style="color:var(--ink);max-width:720px">Organizational Management in the Age of Artificial Intelligence.</p>
+    <p class="lede" style="margin-top:8px">Management consulting, organizational development, corporate training, and the design and research of digital companies.</p>
+    <p class="small" style="margin-top:12px">I design, build and research digital companies staffed by professional AI employees. Organizational management is the foundation of the practice; AI is the direction in which it develops.</p></div>
+    <div class="biz-actions">
+      <button type="button" class="share-btn" onclick="shareVisitka()" aria-label="Поделиться визиткой / Share this card">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.24.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+        <span class="i18n lang-ru">Поделиться визиткой</span><span class="i18n lang-en" hidden>Share this card</span>
+      </button>
+      <span class="share-note" id="share-note" role="status"></span>
+    </div>
+    <div class="res-panel">
+      <div class="kicker" style="margin-bottom:0"><span class="i18n lang-ru">Профессиональные ресурсы</span><span class="i18n lang-en" hidden>Professional resources</span></div>
+      <div class="res-grid">
+        <a class="res-item" href="https://t.me/ai_employees_lab" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#229ED9" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.96 9.28c-.145.65-.537.81-1.084.505l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.054 5.56-5.023c.242-.213-.054-.333-.375-.12l-6.868 4.326-2.96-.926c-.643-.204-.657-.643.134-.955l11.566-4.437c.538-.194 1.006.131.826.927z"/></svg>
+          <span><span class="res-label">Telegram channel</span><br><span class="res-name"><span class="i18n lang-ru">Компания из ИИ-сотрудников</span><span class="i18n lang-en" hidden>AI Employee Company</span></span></span>
+        </a>
+        <a class="res-item" href="https://vk.com/club243897105" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0077FF" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm6.04 13.3c.65.64 1.34 1.24 1.95 1.91.27.3.53.61.73.95.27.48.04 1.01-.36 1.15-.48.17-1.39.21-2.13.12-.54-.06-1.05-.27-1.56-.5-1.36-.6-2.46-1.55-3.33-2.74-.45-.62-.84-1.28-1.27-1.92-.13-.19-.24-.4-.4-.56-.32-.31-.6-.16-.74.22-.19.48-.21.97-.25 1.47-.04.56-.12 1.11-.45 1.6-.27.4-.58.5-.98.26-1.55-.93-2.44-2.3-2.88-4.01-.17-.64-.32-1.29-.47-1.93-.15-.61-.11-1.25-.66-1.72-.17-.14-.35-.36-.52-.55-.27-.3-.17-.5.17-.52 1.08-.06 2.14.23 2.97.96.91.81 1.67 1.85 2.79 2.46.31.17.62.33.94.46.32.14.43.06.59-.27.38-.78.57-1.61.7-2.46.18-1.15.41-2.3.69-3.43.11-.42.49-.6.91-.55.26.03.54.23.75.42.43.37.83.77 1.24 1.17l1.83 1.86c.44.45.85.94 1.18 1.48.13.22.12.38-.01.59z"/></svg>
+          <span><span class="res-label">VK</span><br><span class="res-name"><span class="i18n lang-ru">Сообщество</span><span class="i18n lang-en" hidden>Community</span></span></span>
+        </a>
+        <a class="res-item" href="https://github.com/kdesyatkin-code" rel="me">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1c2733" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span><span class="res-label">GitHub</span><br><span class="res-name">kdesyatkin-code</span></span>
+        </a>
+        <a class="res-item" href="https://orcid.org/0009-0003-0223-5671" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#A6CE39" d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.713 3.961h1.425v7.567H6.656zM10.81 7.71h3.739c3.584 0 5.15 2.239 5.15 4.38 0 2.21-1.835 4.38-5.14 4.38h-3.75zm1.425 1.345v6.05h2.25c3.044 0 3.936-2.252 3.936-3.024 0-1.955-1.308-3.026-3.972-3.026z"/></svg>
+          <span><span class="res-label">ORCID</span><br><span class="res-name">0009-0003-0223-5671</span></span>
+        </a>
+        <a class="res-item" href="https://doi.org/10.5281/zenodo.24987108" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#105F9C"/><text x="12" y="17.6" font-family="Verdana,Arial,sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">Z</text></svg>
+          <span><span class="res-label">Zenodo</span><br><span class="res-name"><span class="i18n lang-ru">Публикации и данные</span><span class="i18n lang-en" hidden>Publications and data</span></span></span>
+        </a>
+      </div>
+      <div class="qr-block">
+        <img src="visitka-qr.png" width="150" height="150" alt="QR-код на электронную визитку: https://kdesyatkin-code.github.io/">
+        <p class="small" style="margin:0"><span class="i18n lang-ru">QR-код ведёт на эту страницу визитки.<br>Наведите камеру телефона или используйте кнопку «Поделиться визиткой».</span><span class="i18n lang-en" hidden>This QR code opens this professional card.<br>Scan it with your phone or use the share button.</span></p>
+      </div>
+    </div>
     <div style="margin-top:22px">
       <a href="https://github.com/kdesyatkin-code" style="text-decoration:none"><span class="pill">GitHub</span></a>
-      <a href="#collab" style="text-decoration:none"><span class="pill">Сотрудничество</span></a>
+      <a href="#collab" style="text-decoration:none"><span class="pill">Сотрудничество</span><span class="i18n lang-en" hidden>Collaboration</span></a>
     </div>
   </div>
 </header>
 
 <nav><div class="wrap">
-  <a href="#why">Зачем</a>
+  <div class="i18n lang-ru"><a href="#why">Зачем</a>
   <a href="#practice">Практика</a>
   <a href="#company">Цифровая компания</a>
   <a href="#research">Исследования</a>
   <a href="#work">Публикации</a>
-  <a href="#collab">Сотрудничество</a>
+  <a href="#collab">Сотрудничество</a></div>
+<div class="i18n lang-en" hidden><a href="#why">Why</a>
+  <a href="#practice">Practice</a>
+  <a href="#company">Digital Company</a>
+  <a href="#research">Research</a>
+  <a href="#work">Publications</a>
+  <a href="#collab">Collaboration</a></div>
+  <div class="langswitch"><button data-lang="ru" class="active">RU</button><button data-lang="en">EN</button></div>
 </div></nav>
 
 <section id="why"><div class="wrap">
-  <h2>Зачем: за пределами возможностей одного человека</h2>
-  <p>Всю свою профессиональную жизнь я занимаюсь предпринимательством. Мне нравится свобода выбора, независимость в принятии решений и возможность заниматься тем, что мне действительно интересно.</p>
-  <p>Но самостоятельность для меня никогда не означала работу исключительно в одиночку. С 1996 по 2008 год я возглавлял аудиторско-консалтинговую компанию. С 2001 года работаю тьютором Открытого университета Великобритании (The Open University) и ведущим программ MBA, а с 2010 года — консультантом Института Адизеса (Adizes Institute).</p>
-  <p>Мой профессиональный опыт складывался на пересечении экономики, управления и образования. В 1996 году я окончил Уфимский государственный нефтяной технический университет по специальности «Экономика в отраслях ТЭК», в 2011 году получил MBA в МИМ ЛИНК и The Open University. Многолетняя работа с управленческими командами, разработка стратегий, организационное проектирование и сопровождение изменений позволили мне изучать коллективную деятельность не только в теории, но и на практике.</p>
-  <p>Сегодня, работая преимущественно как самостоятельный предприниматель, я вновь сталкиваюсь с фундаментальным ограничением — возможностями одного человека. Не всё, что я хочу сделать, я успеваю. Не во всех необходимых областях обладаю достаточной профессиональной компетентностью. Не везде работаю одинаково эффективно. Многие интересные идеи так и остаются нереализованными, потому что на их воплощение не хватает времени, знаний или ресурсов.</p>
-  <p>Традиционный способ преодоления этих ограничений — создание компании, найм сотрудников, разделение труда и организация совместной деятельности. Я знаю этот путь и как руководитель собственной компании, и как консультант по организационному развитию. Хорошо понимаю его возможности, но также его ограничения и издержки.</p>
-  <p><b>Искусственный интеллект открывает принципиально другую возможность.</b></p>
-  <p>Я полагаю, что в будущем мы увидим компании, в которых несколько человек смогут обеспечивать миллиардные обороты благодаря организации деятельности большого числа профессиональных ИИ-сотрудников. Но меня интересует не только экономическая сторона этого явления. Возможно, мы стоим у истоков появления новой формы организации человеческой деятельности, которая изменит представления о труде, профессионализме, разделении функций, предпринимательстве и взаимоотношениях людей в обществе.</p>
-  <p>Какими будут эти организации? Как ими управлять? Как распределять полномочия между человеком и искусственным интеллектом? Что будет определять профессионализм цифрового сотрудника? Где проходят реальные пределы эффективности таких компаний?</p>
-  <p>Именно поэтому я решил не ограничиваться изучением искусственного интеллекта, а практически создать собственную цифровую компанию, в которой работают профессиональные ИИ-сотрудники. Моя личная цель — попробовать преодолеть хотя бы часть ограничений индивидуальной профессиональной деятельности. Моя исследовательская цель — понять закономерности построения, функционирования и развития организаций нового типа. Я хочу изучать эти закономерности не только теоретически, но и через собственный опыт: организационные решения, эксперименты, измерения, успехи и неизбежные ошибки.</p>
-  <p>Буду рад профессиональному диалогу с руководителями и предпринимателями, исследователями организационного менеджмента и искусственного интеллекта, инженерами и разработчиками агентных систем. Мы смотрим на происходящие изменения с разных профессиональных позиций. Возможно, именно объединение этих взглядов позволит лучше понять, какие организации мы сможем создавать завтра.</p>
-  <p class="small">Полная версия — запись 0000 <a href="https://github.com/kdesyatkin-code/digital-company-field-notes">полевого дневника</a>.</p>
+  <div class="i18n lang-ru"><h2>Зачем: за пределами возможностей одного человека</h2>
+  <div class="canon">
+  <p>Всю свою профессиональную жизнь я занимаюсь предпринимательством. Мне нравится свобода выбора, возможность самостоятельно принимать решения и заниматься тем, что мне действительно интересно.</p>
+  <p>По образованию я экономист, окончил Уфимский государственный нефтяной технический университет. Более десяти лет возглавлял аудиторско-консалтинговую компанию. Работал тьютором Открытого университета Великобритании (The Open University), ведущим программ MBA. Получил степень MBA в МИМ ЛИНК и The Open University. Значительная часть моего профессионального пути связана с управленческим консультированием по методологии Института Адизеса (Adizes Institute).</p>
+  <p>Разработка стратегий, организационное проектирование, развитие управленческих команд и сопровождение изменений позволили мне изучать закономерности совместной деятельности людей не только в теории, но и на практике.</p>
+  <p>Я думаю, что организации будущего будут объединять людей и ИИ-агентов. Вполне возможно, что уже в ближайшие годы мы увидим компании, в которых несколько человек смогут обеспечивать миллиардные обороты, организуя работу большого числа профессиональных ИИ-сотрудников.</p>
+  <p>Мы становимся свидетелями зарождения новой формы организации человеческой деятельности. Она способна изменить наши представления о труде, профессионализме, управлении, предпринимательстве и взаимоотношениях людей в обществе.</p>
+  <p>Мне интересно построить собственную исследовательскую компанию, в которой работают профессиональные ИИ-сотрудники. Для меня это одновременно возможность расширить границы собственной профессиональной деятельности и создать среду для практических исследований.</p>
+  <p>На мой взгляд, появление таких организаций даёт нам возможность заново осмыслить, а в чём-то и переизобрести подходы к управлению. Именно этим я и хочу заниматься на практике.</p>
+  <p>Что определяет профессионализм ИИ-сотрудника? Как организовать разделение труда и взаимодействие между сотрудниками? Как распределять полномочия и ответственность? Как сделать так, чтобы организация накапливала опыт и развивалась? Что из накопленных человечеством знаний об управлении останется актуальным, а что предстоит открыть заново?</p>
+  <p>Особенность моего проекта в том, что сама исследовательская компания становится объектом собственных исследований. Организационные решения, которые рождаются в процессе исследований, можно непосредственно применять в её деятельности, оценивать их результативность и совершенствовать.</p>
+  <p>Мне интересно не только то, что уже можно сделать с помощью искусственного интеллекта, но и то, чего мы пока не умеем делать, какие ограничения предстоит преодолеть и какие возможности ещё только предстоит открыть.</p>
+  <p>Этому и будет посвящён мой полевой дневник. В нём я буду делиться практическим опытом построения цифровой компании, результатами экспериментов, наблюдениями, ошибками и выводами.</p>
+  <p>Буду рад профессиональному диалогу с предпринимателями и руководителями, исследователями менеджмента и искусственного интеллекта, инженерами и разработчиками агентных систем.</p>
+  <p>Мы смотрим на происходящие изменения с разных профессиональных позиций. Возможно, именно объединение наших знаний и опыта позволит лучше понять, какие организации мы сможем создавать завтра.</p>
+  </div>
+  <p class="small">Каноническая запись 0000 полевого дневника (28.11.2026) — <a href="https://github.com/kdesyatkin-code/digital-company-field-notes/blob/main/entries/0000-beyond-one-person-ru.md">русская версия</a> · <a href="https://github.com/kdesyatkin-code/digital-company-field-notes/blob/main/entries/0000-beyond-one-person.md">English</a>.</p></div>
+<div class="i18n lang-en" hidden><h2>Why: Beyond the Limits of One Person</h2>
+  <div class="canon">
+  <p>I have been an entrepreneur throughout my professional life. I value the freedom to make my own decisions, choose my direction, and pursue ideas that genuinely interest me.</p>
+  <p>My academic background is in economics. I graduated from Ufa State Petroleum Technological University and went on to lead an audit and consulting firm for more than a decade. I worked as a tutor for The Open University in the UK and taught on MBA programmes. I earned my MBA through LINK International Institute of Management and The Open University. A significant part of my professional career has been devoted to management consulting based on the methodology of the Adizes Institute.</p>
+  <p>Working with management teams, developing strategies, designing organisations, and supporting organisational change has given me the opportunity to explore how people work together, both in theory and in practice.</p>
+  <p>I believe the organisations of the future will bring together humans and AI agents. In the coming years, we may well see companies generating billions in revenue with only a handful of people coordinating the work of large teams of specialised AI employees.</p>
+  <p>We are witnessing the emergence of a new form of organisation — one that could fundamentally change how we think about work, professional expertise, management, entrepreneurship, and relationships within society.</p>
+  <p>I want to build my own research company staffed by specialised AI agents. For me, this is both an opportunity to extend the boundaries of what I can accomplish personally and a way to create an environment for practical research.</p>
+  <p>The emergence of such organisations gives us an opportunity to rethink management and, in some respects, reinvent it. That is precisely what I intend to explore through practice.</p>
+  <p>What makes an AI employee a competent professional? How should work be divided and coordinated? How should authority and responsibility be distributed? How can an organisation accumulate experience, learn, and evolve? Which principles of management developed over generations will remain relevant, and which will we need to discover anew?</p>
+  <p>What makes this project particularly interesting to me is that the research company itself becomes the subject of its own research. Organisational ideas developed through research can be put into practice within the company, evaluated against real outcomes, and refined through further experimentation.</p>
+  <p>I am interested not only in what artificial intelligence already enables us to do, but also in what we have yet to learn, which limitations remain to be overcome, and which possibilities are still waiting to be discovered.</p>
+  <p>This is what my field notes will be about. I will share my experience of building a digital company, the results of experiments, observations, mistakes, and lessons learned along the way.</p>
+  <p>I welcome dialogue with entrepreneurs and business leaders, researchers in management and artificial intelligence, engineers, and developers of agentic systems.</p>
+  <p>We approach these developments from different professional perspectives. Perhaps by bringing our knowledge and experience together, we can better understand what kinds of organisations we might build tomorrow.</p>
+  </div>
+  <p class="small">Canonical entry 0000 of the field notes (28.11.2026) — <a href="https://github.com/kdesyatkin-code/digital-company-field-notes/blob/main/entries/0000-beyond-one-person.md">English</a> · <a href="https://github.com/kdesyatkin-code/digital-company-field-notes/blob/main/entries/0000-beyond-one-person-ru.md">русская версия</a>.</p></div>
 </div></section>
 
 <section id="practice"><div class="wrap">
-  <h2>Практика</h2>
+  <div class="i18n lang-ru"><h2>Практика</h2>
   <p>Организационный менеджмент — основа моей профессиональной деятельности: стратегическое управление, организационное проектирование, управление изменениями, развитие управленческих команд, консалтинг и корпоративное обучение. Работал с руководителями и командами организаций разных отраслей, участвовал в разработке стратегий и сопровождении трансформационных изменений.</p>
   <p>Опыт разработки образовательных программ, включая MBA Science (реализована совместно с Евразийским научно-образовательным центром мирового уровня), и управления научной деятельностью. Накопленный опыт управления людьми и организациями — основа моих нынешних исследований цифровых компаний.</p>
-  <p class="small">Образование и профессиональный путь: 1996 — Уфимский государственный нефтяной технический университет (УГНТУ), «Экономика в отраслях ТЭК» · 1996–2008 — руководитель аудиторско-консалтинговой компании · с 2001 — тьютор The Open University (Великобритания), ведущий программ MBA · с 2010 — консультант Adizes Institute, сертифицированный консультант по управлению изменениями · 2011 — MBA МИМ ЛИНК и The Open University · сертификат Adizes Graduate School (организационная трансформация).</p>
-  <p class="lang-en">Organizational management is the core of my professional practice: strategy, organizational design, change management, leadership team development, consulting and corporate education. I have worked with executives and management teams across industries, supporting strategy development and organizational transformation. Developer of educational programs, including MBA Science (delivered jointly with the Eurasian Research and Education Center).</p>
+  <p class="small">Образование и профессиональный путь: 1996 — Уфимский государственный нефтяной технический университет (УГНТУ), «Экономика в отраслях ТЭК» · 1996–2008 — руководитель аудиторско-консалтинговой компании · с 2001 — тьютор The Open University (Великобритания), ведущий программ MBA · с 2010 — консультант Adizes Institute, сертифицированный консультант по управлению изменениями · 2011 — MBA МИМ ЛИНК и The Open University · сертификат Adizes Graduate School (организационная трансформация).</p></div>
+<div class="i18n lang-en" hidden><h2>Practice</h2>
+  <p>Organizational management is the core of my professional practice: strategy, organizational design, change management, leadership team development, consulting and corporate education. I have worked with executives and management teams across industries, supporting strategy development and organizational transformation.</p>
+  <p>Experience in research management and educational program development, including MBA Science (delivered jointly with the Eurasian Research and Education Center). My accumulated experience of managing people and organizations underpins my current research into digital companies.</p>
+  <p class="small">Education and professional path: 1996 — Ufa State Petroleum Technological University, Economics in the Fuel and Energy Sector · 1996–2008 — head of an audit and consulting company · since 2001 — tutor at The Open University (UK) and MBA program instructor · since 2010 — consultant at the Adizes Institute, certified change management consultant · 2011 — MBA, LINK International Institute of Management and The Open University · Adizes Graduate School certificate (organizational transformation).</p></div>
 </div></section>
 
 <section id="company"><div class="wrap">
-  <h2>Цифровая компания</h2>
+  <div class="i18n lang-ru"><h2>Цифровая компания</h2>
   <p>Я создаю и управляю собственной цифровой компанией, где сотрудники — специализированные автономные ИИ-агенты. У каждого — должностная инструкция с закреплёнными продуктами и критериями готовности, собственная профессиональная база знаний, границы полномочий и порядок эскалации. В структуре работает <b>исследовательский отдел (Research Department)</b>. Инженерная база полностью локальна: NVIDIA DGX Spark, собственные модели и контуры данных.</p>
-  <p>Это живой эксперимент и одновременно объект исследования: как проектируются, функционируют и управляются организации, где исполнители — люди и ИИ.</p>
+  <p>Это живой эксперимент и одновременно объект исследования: как проектируются, функционируют и управляются организации, где исполнители — люди и ИИ.</p></div>
+<div class="i18n lang-en" hidden><h2>The Digital Company</h2>
+  <p>I am building and running my own digital company where the staff are specialized autonomous AI agents. Each has a formal role definition with assigned deliverables and readiness criteria, a professional knowledge base, boundaries of authority, and an escalation path. A <b>Research Department</b> operates within the structure. The engineering base is fully local: NVIDIA DGX Spark, in-house models and data environments.</p>
+  <p>This is a live experiment and at the same time a research object: how organizations made of humans and AI are designed, function, and are managed.</p></div>
 </div></section>
 
 <section id="research"><div class="wrap">
-  <h2>Исследовательские направления</h2>
+  <div class="i18n lang-ru"><h2>Исследовательские направления</h2>
   <div class="cards">
     <div class="card"><div class="num">01</div><h3>Организационное проектирование цифровых компаний</h3><p>Структуры, роли и процессы организаций, состоящих из людей и ИИ-сотрудников.</p></div>
     <div class="card"><div class="num">02</div><h3>Профессионализация ИИ-сотрудников</h3><p>Архитектура профессиональных знаний и компетенций автономных агентов.</p></div>
     <div class="card"><div class="num">03</div><h3>Разделение труда людей и агентов</h3><p>Полномочия, ответственность и взаимодействие смешанных команд.</p></div>
     <div class="card"><div class="num">04</div><h3>Производительность и экономика</h3><p>Что и как измерять в цифровых организациях нового типа.</p></div>
     <div class="card"><div class="num">05</div><h3>Методология управления</h3><p>Управление организациями нового типа: практика, измерение, перенос.</p></div>
-  </div>
+  </div></div>
+<div class="i18n lang-en" hidden><h2>Research Directions</h2>
+  <div class="cards">
+    <div class="card"><div class="num">01</div><h3>Organizational design of digital companies</h3><p>Structures, roles and processes of organizations made of humans and AI employees.</p></div>
+    <div class="card"><div class="num">02</div><h3>Professionalizing AI employees</h3><p>The architecture of professional knowledge and competencies of autonomous agents.</p></div>
+    <div class="card"><div class="num">03</div><h3>Division of labor between humans and agents</h3><p>Authority, responsibility and interaction in mixed teams.</p></div>
+    <div class="card"><div class="num">04</div><h3>Performance and economics</h3><p>What and how to measure in new-type digital organizations.</p></div>
+    <div class="card"><div class="num">05</div><h3>Management methodology</h3><p>Managing new-type organizations: practice, measurement, transfer.</p></div>
+  </div></div>
 </div></section>
 
 <section id="work"><div class="wrap">
-  <h2>Публикации и открытые продукты</h2>
+  <div class="i18n lang-ru"><h2>Публикации и открытые продукты</h2>
   <h3><a href="https://github.com/kdesyatkin-code/dgx-spark-inference-benchmarks">Независимые бенчмарки локального ИИ-инференса на NVIDIA DGX Spark</a></h3>
   <p>Воспроизводимые измерения (прямой API и агентные end-to-end нагрузки) с полной методологией, сырыми данными и явными границами доказательности. Ключевой результат: скорость декодирования токенов не предсказывает время завершения агентной задачи.</p>
   <h3><a href="https://github.com/kdesyatkin-code/digital-company-field-notes">Полевой дневник цифровой компании</a></h3>
@@ -116,23 +239,99 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px;}
   <ul>
     <li>Датасет ПДК-001 v1.1 (CC BY 4.0): DOI <a href="https://doi.org/10.5281/zenodo.24907705">10.5281/zenodo.24907705</a> · <a href="https://zenodo.org/records/24907705">запись Zenodo</a> · <a href="https://github.com/kdesyatkin-code/dgx-spark-inference-benchmarks/tree/main/datasets/pdk-001">каталог GitHub</a></li>
     <li>Независимая серия сравнений Strata/Ollama (75 измерений): DOI <a href="https://doi.org/10.5281/zenodo.24739671">10.5281/zenodo.24739671</a></li>
+  </ul></div>
+<div class="i18n lang-en" hidden><h2>Publications and Open Products</h2>
+  <h3><a href="https://github.com/kdesyatkin-code/dgx-spark-inference-benchmarks">Independent AI inference benchmarks on NVIDIA DGX Spark</a></h3>
+  <p>Reproducible measurements (direct API and agentic end-to-end workloads) with full methodology, raw data and explicit evidence boundaries. Key result: token decoding speed does not predict agentic task completion time.</p>
+  <h3><a href="https://github.com/kdesyatkin-code/digital-company-field-notes">Digital Company Field Notes</a></h3>
+  <p>Records of real managerial experience: problem → decision → actual result → limitations → conclusions.</p>
+  <h3><a href="chto-takoe-tsifrovaya-kompaniya-ru.html">What a digital company is and why I am building one</a></h3>
+  <p>A detailed answer to the NVIDIA DGX Spark forum community: the "human owner plus a staff of professional AI employees" model, the company's structure, its intellectual output and nine research directions.</p>
+  <h3><a href="tokenomics-statya-ru.html">Scientific paper "Tokenomics of Digital Companies: Useful Intellectual Product and Its Price in Tokens"</a></h3>
+  <p>Zenodo preprint (CC BY 4.0): Russian PDF, English main edition, a single DOI — <a href="https://doi.org/10.5281/zenodo.24912498">10.5281/zenodo.24912498</a>. Experimental basis — the open dataset PDK-001 v1.1, DOI <a href="https://doi.org/10.5281/zenodo.24907705">10.5281/zenodo.24907705</a>.</p>
+  <h3><a href="https://github.com/kdesyatkin-code/digital-company-field-notes/blob/main/research/seven-hypotheses-collective-work-ru.md">"From AI Agents to a Digital Company: Seven Hypotheses of Productive Collective Work"</a></h3>
+  <p>A conceptual research work (RU/EN) that has not undergone scientific peer review; the hypotheses are published before experimental validation is complete. Permanent DOI — <a href="https://doi.org/10.5281/zenodo.24987108">10.5281/zenodo.24987108</a>.</p>
+  <h3><a href="rubrika-01-vybor-modeli.html">Author's column, issue 1: how research changed my approach to choosing a language model</a></h3>
+  <p>A 3.72× increase in the effective productivity of the digital company's experimental loop without new hardware — and a new sequence of model selection criteria.</p>
+  <h3>Open experimental data</h3>
+  <ul>
+    <li>PDK-001 v1.1 dataset (CC BY 4.0): DOI <a href="https://doi.org/10.5281/zenodo.24907705">10.5281/zenodo.24907705</a> · <a href="https://zenodo.org/records/24907705">Zenodo record</a> · <a href="https://github.com/kdesyatkin-code/dgx-spark-inference-benchmarks/tree/main/datasets/pdk-001">GitHub catalog</a></li>
+    <li>Independent Strata/Ollama comparison series (75 measurements): DOI <a href="https://doi.org/10.5281/zenodo.24739671">10.5281/zenodo.24739671</a></li>
   </ul>
+</div>
 </div></section>
 
 <section id="collab"><div class="wrap">
-  <h2>Сотрудничество</h2>
+  <div class="i18n lang-ru"><h2>Сотрудничество</h2>
   <ul>
     <li><b>Руководителям и консультантам</b>, бизнес-школам и корпоративным университетам — цифровая трансформация и внедрение ИИ-сотрудников.</li>
     <li><b>Исследователям</b> менеджмента и ИИ, методологам — совместные исследования и воспроизведение результатов.</li>
     <li><b>Разработчикам</b> платформ, моделей и инфраструктуры — производительность и надёжность агентных нагрузок.</li>
   </ul>
   <p>Формат взаимодействия — преимущественно дистанционный, содержательный, без навязчивого продвижения.</p>
-  <p>Контакт: <a href="https://github.com/kdesyatkin-code">GitHub Issues</a>.</p>
+  <p>Контакт: <a href="https://github.com/kdesyatkin-code">GitHub Issues</a>.</p></div>
+<div class="i18n lang-en" hidden><h2>Collaboration</h2>
+  <ul>
+    <li><b>Executives and consultants</b>, business schools and corporate universities — digital transformation and adoption of AI employees.</li>
+    <li><b>Researchers</b> of management and AI, methodologists — joint research and replication of results.</li>
+    <li><b>Developers</b> of platforms, models and infrastructure — performance and reliability of agentic workloads.</li>
+  </ul>
+  <p>Interaction is primarily remote, substantive, without pushy promotion.</p>
+  <p>Contact: <a href="https://github.com/kdesyatkin-code">GitHub Issues</a>.</p></div>
 </div></section>
 
 <footer><div class="wrap">
-  <p>© 2026 Константин Десяткин. В подготовке материалов участвуют ИИ-ассистенты; решения, авторство и выводы — человеческие. Тексты и методологии защищены; открытые продукты публикуются по отдельным решениям.</p>
+  <div class="i18n lang-ru"><p>© 2026 Константин Десяткин. В подготовке материалов участвуют ИИ-ассистенты; решения, авторство и выводы — человеческие. Тексты и методологии защищены; открытые продукты публикуются по отдельным решениям.</p></div>
+<div class="i18n lang-en" hidden><p>© 2026 Konstantin Desyatkin. AI assistants take part in preparing materials; decisions, authorship and conclusions are human. Texts and methodologies are protected; open products are published under separate decisions.</p></div>
 </div></footer>
 
+<script>
+(function(){
+  var TITLES={ru:'Константин Десяткин — Организационный менеджмент в эпоху искусственного интеллекта',en:'Konstantin Desyatkin — Organizational Management in the Age of Artificial Intelligence'};
+  var DESCS={ru:'Практик-исследователь организационного менеджмента. Проектирую, создаю и исследую цифровые компании, в которых работают профессиональные ИИ-сотрудники.',en:'Practitioner-researcher in organizational management. I design, build and research digital companies staffed by professional AI employees.'};
+  function setLang(l){
+    document.documentElement.lang=l;
+    document.title=TITLES[l];
+    document.querySelector('meta[name=description]').content=DESCS[l];
+    document.querySelectorAll('.i18n').forEach(function(el){
+      el.hidden = !el.classList.contains('lang-'+l);
+    });
+    document.querySelectorAll('.langswitch button').forEach(function(b){
+      b.classList.toggle('active', b.dataset.lang===l);
+    });
+    try{localStorage.setItem('site-lang',l)}catch(e){}
+  }
+  document.querySelectorAll('.langswitch button').forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.dataset.lang)});
+  });
+  var saved=null;
+  try{saved=localStorage.getItem('site-lang')}catch(e){}
+  var guess=(navigator.language||'ru').toLowerCase().startsWith('ru')?'ru':'en';
+  setLang(saved||guess);
+})();
+</script>
+
+<script>
+function shareVisitka(){
+  var url = "https://kdesyatkin-code.github.io/";
+  var english = document.documentElement.lang === "en";
+  var text = english ? "Konstantin Desyatkin — Organizational Management in the Age of Artificial Intelligence" : "Константин Десяткин — Организационный менеджмент в эпоху искусственного интеллекта";
+  var note = document.getElementById("share-note");
+  if (navigator.share) {
+    navigator.share({title: text, text: text, url: url}).catch(function(){});
+    return;
+  }
+  function fallbackCopy(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){
+        if (note) { note.textContent = english ? "Link copied to clipboard." : "Ссылка на визитку скопирована в буфер обмена."; }
+      }, function(){ if (note) { note.textContent = url; } });
+    } else {
+      if (note) { note.textContent = url; }
+    }
+  }
+  fallbackCopy();
+}
+</script>
 </body>
 </html>
