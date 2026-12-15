@@ -22,7 +22,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;}
 .wrap{max-width:980px;margin:0 auto;padding:0 24px;}
-header.hero{padding:72px 0 40px;border-bottom:1px solid var(--line);}
+header.hero{padding:24px 0 40px;border-bottom:1px solid var(--line);}
 .kicker{font-family:Verdana,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
 h1{font-size:40px;line-height:1.15;margin:0 0 12px;font-weight:600;}
 .lede{font-size:21px;color:var(--muted);max-width:640px;margin:0;}
@@ -30,7 +30,7 @@ nav{position:sticky;top:0;background:rgba(251,251,250,.95);border-bottom:1px sol
 nav .wrap{display:flex;gap:22px;padding:11px 24px;flex-wrap:wrap;align-items:center;}
 nav a{color:var(--ink);text-decoration:none;}
 nav a:hover{color:var(--accent);}
-.langswitch{margin-left:auto;display:flex;gap:6px;}
+.langswitch{display:flex;justify-content:flex-end;gap:6px;margin-bottom:18px;font-family:Verdana,Arial,sans-serif;font-size:13px;}
 .langswitch button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:2px 12px;cursor:pointer;}
 .langswitch button.active{background:var(--accent);border-color:var(--accent);color:#fff;}
 section{padding:52px 0;border-bottom:1px solid var(--line);}
@@ -64,7 +64,8 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px;}
 .qr-block{display:flex;align-items:center;gap:18px;margin-top:20px;}
 .qr-block img{width:150px;height:150px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px;}
 @media (max-width:420px){
-  header.hero{padding:44px 0 30px;}
+  header.hero{padding:16px 0 30px;}
+  .langswitch{margin-bottom:14px;}
   h1{font-size:30px;}
   .lede{font-size:18px;}
   .wrap{padding:0 18px;}
@@ -77,6 +78,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px;}
 
 <header class="hero">
   <div class="wrap">
+    <div class="langswitch" role="group" aria-label="Language / Язык"><button type="button" data-lang="ru" class="active" lang="ru" aria-label="Русский">RU</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
     <div class="kicker">Константин Десяткин · исследовательский отдел · Research Department</div>
     <div class="i18n lang-ru"><h1>Константин Десяткин</h1>
     <p class="lede" style="color:var(--ink);max-width:720px">Организационный менеджмент в эпоху искусственного интеллекта.</p>
@@ -142,7 +144,6 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px;}
   <a href="#research">Research</a>
   <a href="#work">Publications</a>
   <a href="#collab">Collaboration</a></div>
-  <div class="langswitch"><button data-lang="ru" class="active">RU</button><button data-lang="en">EN</button></div>
 </div></nav>
 
 <section id="why"><div class="wrap">
